@@ -16,11 +16,11 @@
     "test:unit": "npm run bundle:webpack && node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "test:cli": "npm run bundle:webpack && node --experimental-vm-modules node_modules/jest/bin/jest.js cli-test",
     "test:memory": "npm run test:memory:node && npm run test:memory:node:error && npm run test:memory:browser",
-    "test:memory:node": "node __tests_memory__/leakTest",
-    "test:memory:node:error": "node __tests_memory__/leakTestOnError",
+    "test:memory:node": "node --expose-gc __tests_memory__/leakTest",
+    "test:memory:node:error": "node --expose-gc __tests_memory__/leakTestOnError",
     "test:memory:browser": "npm run bundle:webpack && node __tests_memory__/browserLeakTest",
     "test": "npm run test:unit && npm run test:memory",
-    "lint": "eslint lib/** __tests__/**.ts scripts/** --ext .ts",
+    "lint": "eslint lib __tests__ scripts --ext .ts,.js",
     "lint:fix": "npm run lint -- --fix",
     "build": "npm run eye:prepare && npm run see:pvm && npm run build:tsc",
     "prepare": "npm run build",
@@ -29,7 +29,6 @@
     "bundle:latest": "ts-node scripts/post-webpack",
     "semantic-release": "semantic-release",
     "eye:pvm": "ts-node scripts/generate-pvm",
-    "eye:pvm:test": "ts-node scripts/run-pvm",
     "eye:prepare": "npm run eye:pvm",
     "eye:update": "ts-node scripts/update",
     "see:pvm": "ts-node scripts/generate-pvm --name=lingua",
@@ -142,8 +141,8 @@
   },
   "config": {
     "eye": {
-      "name": "v11.24.4",
-      "url": "https://api.github.com/repos/eyereasoner/eye/releases/321183318"
+      "name": "v11.24.8",
+      "url": "https://api.github.com/repos/eyereasoner/eye/releases/384012396"
     },
     "lingua": {
       "name": "v1.6.5",
