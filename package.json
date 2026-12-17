@@ -86,7 +86,7 @@
     "jest-rdf": "^2.0.0",
     "parse-url": "^11.1.0",
     "playwright": "^1.66.0",
-    "pre-commit": "^1.2.2",
+    "pre-commit": "^2.0.0",
     "rdf-terms": "^2.0.0",
     "semantic-release": "^25.0.3",
     "ts-jest": "^29.0.5",
