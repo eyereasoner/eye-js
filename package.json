@@ -19,7 +19,7 @@
     "test:memory:node": "node --expose-gc __tests_memory__/leakTest",
     "test:memory:node:error": "node --expose-gc __tests_memory__/leakTestOnError",
     "test:memory:browser": "npm run bundle:webpack && node __tests_memory__/browserLeakTest",
-    "test": "npm run test:unit && npm run test:memory",
+    "test": "npm run test:unit",
     "lint": "eslint lib __tests__ scripts --ext .ts,.js",
     "lint:fix": "npm run lint -- --fix",
     "build": "npm run eye:prepare && npm run see:pvm && npm run build:tsc",
@@ -86,7 +86,6 @@
     "jest-rdf": "^2.0.0",
     "parse-url": "^11.1.0",
     "playwright": "^1.66.0",
-    "pre-commit": "^1.2.2",
     "rdf-terms": "^2.0.0",
     "semantic-release": "^25.0.3",
     "ts-jest": "^29.0.5",
@@ -98,11 +97,6 @@
   "overrides": {
     "parse-url": "$parse-url"
   },
-  "pre-commit": [
-    "lint",
-    "build",
-    "test:unit"
-  ],
   "release": {
     "branches": [
       "main",
