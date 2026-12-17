@@ -7,6 +7,11 @@ updates:
       interval: "monthly"
     labels:
       - "dependencies"
+    ignore:
+      # eslint-config-airbnb-base, which the lint rules come from, supports
+      # ESLint 7 and 8 only.
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
     groups:
       minor:
         update-types:
