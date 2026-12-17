@@ -39,7 +39,8 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          # semantic-release 26 requires Node 26.13 or later.
+          node-version: 26
           registry-url: 'https://registry.npmjs.org'
       - run: npm ci
       # The package must contain the reasoner it names.
