@@ -42,6 +42,8 @@ jobs:
           node-version: 24
           registry-url: 'https://registry.npmjs.org'
       - run: npm ci
+      # The package must contain the reasoner it names.
+      - run: node dist/bin/index.js --version 2>&1 | grep "^EYE $(jq -r .config.eye.name package.json) "
       - run: mkdir ./bundle
       - name: Bundle for GitHub Pages
         env:
