@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1793502300704,
+  "lastUpdate": 1797544207071,
   "repoUrl": "https://github.com/eyereasoner/eye-js",
   "entries": {
     "EYE JS Benchmark": [
@@ -120075,6 +120075,163 @@ window.BENCHMARK_DATA = {
             "range": "±0.35%",
             "unit": "ops/sec",
             "extra": "25 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "josderoo@gmail.com",
+            "name": "Jos De Roo",
+            "username": "josd"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "9abbbdc6c4cafee028d94fc3dc5be0f385dc9f0c",
+          "message": "ci: test with Node 22 and 24 on Ubuntu and update Playwright (#2007)\n\nThe `ubuntu-latest` runners are now Ubuntu 26.04, which Playwright\n1.59.1 does not support, so `npx playwright install` failed and every\ntest job was cancelled. This blocked the updates to EYE 11.24.9,\n11.24.10 and 11.24.11.\n\n- Update Playwright to 1.66.0, which supports Ubuntu 26.04 and needs\nNode 20 or later.\n- Test with Node 22 and 24 only.\n- Test on Ubuntu only: GitHub had no macOS runners available, which left\nthe checks waiting until they failed.\n\nThe required status checks for `main` are now lint, the benchmark, and\nthe tests with Node 22 and 24 on Ubuntu.",
+          "timestamp": "2026-12-17T21:34:50Z",
+          "tree_id": "e8dd696f912c60a460276e91903d4fca39188143",
+          "url": "https://github.com/eyereasoner/eye-js/commit/9abbbdc6c4cafee028d94fc3dc5be0f385dc9f0c"
+        },
+        "date": 1797544151282,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "Initialise SWIPL with EYE image",
+            "value": 29.16,
+            "range": "±1.80%",
+            "unit": "ops/sec",
+            "extra": "62 samples"
+          },
+          {
+            "name": "Run socrates query",
+            "value": 28.97,
+            "range": "±1.23%",
+            "unit": "ops/sec",
+            "extra": "62 samples"
+          },
+          {
+            "name": "Load data into a module",
+            "value": 254912,
+            "range": "±0.88%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "Load query into a module",
+            "value": 336942,
+            "range": "±0.92%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "Executing the socrates query",
+            "value": 7664,
+            "range": "±1.35%",
+            "unit": "ops/sec",
+            "extra": "85 samples"
+          },
+          {
+            "name": "Run deep taxonomy benchmark [10]",
+            "value": 25.4,
+            "range": "±7.45%",
+            "unit": "ops/sec",
+            "extra": "50 samples"
+          },
+          {
+            "name": "Run deep taxonomy benchmark [50]",
+            "value": 26.26,
+            "range": "±6.15%",
+            "unit": "ops/sec",
+            "extra": "49 samples"
+          },
+          {
+            "name": "Run deep taxonomy benchmark [100]",
+            "value": 24.98,
+            "range": "±6.58%",
+            "unit": "ops/sec",
+            "extra": "49 samples"
+          },
+          {
+            "name": "Run deep taxonomy benchmark [10] [reasoning only]",
+            "value": 8089,
+            "range": "±1.11%",
+            "unit": "ops/sec",
+            "extra": "86 samples"
+          },
+          {
+            "name": "Run deep taxonomy benchmark [50] [reasoning only]",
+            "value": 8142,
+            "range": "±1.24%",
+            "unit": "ops/sec",
+            "extra": "87 samples"
+          },
+          {
+            "name": "Run deep taxonomy benchmark [100] [reasoning only]",
+            "value": 8146,
+            "range": "±1.19%",
+            "unit": "ops/sec",
+            "extra": "89 samples"
+          },
+          {
+            "name": "Run timbl + foaf + rdfs rules",
+            "value": 21.26,
+            "range": "±6.25%",
+            "unit": "ops/sec",
+            "extra": "53 samples"
+          },
+          {
+            "name": "Run timbl + foaf + owl2rl rules",
+            "value": 21.67,
+            "range": "±3.01%",
+            "unit": "ops/sec",
+            "extra": "52 samples"
+          },
+          {
+            "name": "Run timbl + rdfs rules",
+            "value": 22.12,
+            "range": "±7.17%",
+            "unit": "ops/sec",
+            "extra": "53 samples"
+          },
+          {
+            "name": "Run timbl + owl2rl rules",
+            "value": 21.09,
+            "range": "±6.55%",
+            "unit": "ops/sec",
+            "extra": "52 samples"
+          },
+          {
+            "name": "Run timbl + foaf + rdfs rules [string]",
+            "value": 24.82,
+            "range": "±6.71%",
+            "unit": "ops/sec",
+            "extra": "49 samples"
+          },
+          {
+            "name": "Run timbl + foaf + owl2rl rules [string]",
+            "value": 24.24,
+            "range": "±6.70%",
+            "unit": "ops/sec",
+            "extra": "52 samples"
+          },
+          {
+            "name": "Run timbl + rdfs rules [string]",
+            "value": 23.58,
+            "range": "±6.88%",
+            "unit": "ops/sec",
+            "extra": "56 samples"
+          },
+          {
+            "name": "Run timbl + owl2rl rules [string]",
+            "value": 23.53,
+            "range": "±6.90%",
+            "unit": "ops/sec",
+            "extra": "55 samples"
           }
         ]
       }
