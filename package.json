@@ -87,7 +87,7 @@
     "parse-url": "^11.1.0",
     "playwright": "^1.66.0",
     "rdf-terms": "^2.0.0",
-    "semantic-release": "^25.0.3",
+    "semantic-release": "^26.0.2",
     "ts-jest": "^29.0.5",
     "ts-node": "^10.9.1",
     "typescript": "^5.0.2",
