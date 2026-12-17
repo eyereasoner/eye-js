@@ -23,7 +23,7 @@
     "lint": "eslint lib __tests__ scripts --ext .ts,.js",
     "lint:fix": "npm run lint -- --fix",
     "build": "npm run eye:prepare && npm run see:pvm && npm run build:tsc",
-    "prepare": "npm run build",
+    "prepare": "npm run build && ts-node scripts/link-bin",
     "build:tsc": "tsc",
     "bundle:webpack": "webpack --config webpack.config.js",
     "bundle:latest": "ts-node scripts/post-webpack",
