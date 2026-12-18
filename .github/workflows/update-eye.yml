@@ -1,67 +1,62 @@
-name: Update to use the latest version of eye
+name: Update to the latest EYE
+
 on:
   schedule:
-    - cron:  '0 */2 * * *'
+    - cron: '0 */2 * * *'
+  workflow_dispatch:
+
+# There is one branch, update-eye, and at most one pull request: a newer EYE
+# replaces the one that is waiting.
 jobs:
-  get-version:
+  update:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        dep: [eye, lingua]
     permissions:
       contents: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@v6
-      - name: Commit latest release version
-        run: |
-          npm ci
-
-          # Get version of EYE before any updates are run
-          before=$(cat ./package.json | jq '.config."${{ matrix.dep }}".name')
-          
-          npm run ${{ matrix.dep }}:update
-
-          # Version of EYE after getting updates
-          current=$(cat ./package.json | jq '.config."${{ matrix.dep }}".name')
-
-          readarray -d . -t before <<<"${before:2:-1}"
-          readarray -d . -t after <<<"${current:2:-1}"
-
-          if   [ ! ${before[0]} == ${after[0]} ]; then
-            version="BREAKING CHANGE"
-            branchHead="breaking"
-          elif [ ! ${before[1]} == ${after[1]} ]; then
-            version="feat"
-            branchHead="feat"
-          elif [ ! ${before[2]} == ${after[2]} ]; then
-            version="fix"
-            branchHead="fix"
-          fi
-
-          # The name of the new branch if we need to create one
-          branch=$branchHead/update-${{ matrix.dep }}-${current:1:-1}
-            if [ $branchHead == "breaking" ]; then
-              msg="BREAKING CHANGE: update to ${{ matrix.dep }} ${current:1:-1}\n\nBREAKING CHANGE: This update includes breaking changes to ${{ matrix.dep }}."
-            else
-              msg="$version: update to ${{ matrix.dep }} ${current:1:-1}"
-            fi
-
-          if [ $branchHead ]; then
-            git config --global user.name 'Jesse Wright'
-            git config --global user.email '63333554+jeswr@users.noreply.github.com'
-            git checkout -b $branch
-            git commit -am "$msg" -n
-            git push --set-upstream origin $branch
-            gh pr create -t "$msg" -b "$msg"
-            
-            if [ ! $branchHead == "breaking" ]; then
-              gh pr merge $branch --auto --squash
-            fi
-          fi
+      - uses: actions/checkout@v7
+        with:
+          # github.token does not start the checks of the pull request.
+          token: ${{ secrets.GH_TOKEN }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - name: Open or refresh the update pull request
         env:
-          # You may be tempted to make this github.token, this won't work
-          # because GH Actions does not trigger workflows on github.token
-          # in order to avoid recursive workflows.
-          # See: https://docs.github.com/en/actions/security-for-github-actions/security-guides/automatic-token-authentication#using-the-github_token-in-a-workflow
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
+        run: |
+          versions() { jq -r '.config | "EYE \(.eye.name) and lingua \(.lingua.name)"' package.json; }
+          majors() { jq -r '.config | [.eye.name, .lingua.name] | map(split(".")[0]) | join(" ")' package.json; }
+          before=$(majors)
+
+          npm run eye:update
+          npm run lingua:update
+          if git diff --quiet; then
+            echo "Already at $(versions)"
+            exit 0
+          fi
+          if git fetch origin update-eye && git diff --quiet FETCH_HEAD -- package.json &&
+            [ "$(gh pr list --head update-eye --json number --jq length)" != 0 ]; then
+            echo "The pull request for $(versions) is already open"
+            exit 0
+          fi
+
+          title="fix: update to $(versions)"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c update-eye
+          git commit -am "$title"
+          git push --force origin update-eye
+          if [ "$(gh pr list --head update-eye --json number --jq length)" = 0 ]; then
+            gh pr create --head update-eye --title "$title" --body "$title"
+          else
+            gh pr edit update-eye --title "$title" --body "$title"
+          fi
+
+          # A new major version waits for a person to merge it.
+          if [ "$before" = "$(majors)" ]; then
+            gh pr merge update-eye --auto --squash
+          else
+            gh pr merge update-eye --disable-auto || true
+          fi
