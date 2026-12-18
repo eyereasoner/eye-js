@@ -7,6 +7,7 @@ import { n3reasoner, linguareasoner } from '../dist';
 import { data as blogicData, result as blogicResult } from '../data/blogic';
 import { data as regexData, result as regexResult } from '../data/regex';
 import { askCallback, askQuery, askResult } from '../data/ask';
+import { scopedQuery, scopedResult } from '../data/scoped';
 import { query as surfaceQuery, relabelingQuery as surfaceRelabelingQuery, relabelingResult as surfaceRelabelingResult } from '../data/surface';
 import { query as surfaceSocratesQuery, queryResult as surfaceSocratesResult } from '../data/surface_socrates';
 import { mapTerms } from 'rdf-terms';
@@ -90,6 +91,14 @@ export function universalTests() {
     it('should execute the n3reasoner on ask queries', () => expect<Promise<Quad[]>>(
       n3reasoner([], askQuery, { cb: askCallback }),
     ).resolves.toBeRdfIsomorphic(askResultQuads));
+
+    it('should execute the n3reasoner on a graph scoped builtin', () => expect<Promise<Quad[]>>(
+      n3reasoner(scopedQuery, undefined, { outputType: 'quads' }),
+    ).resolves.toBeRdfIsomorphic(parser.parse(scopedResult)));
+
+    it('should reject a question without a callback', () => expect(
+      n3reasoner([], askQuery),
+    ).rejects.toThrow('No callback to answer the question: calc 1+1'));
 
     it('should execute the n3reasoner [quad input quad output]', () => expect<Promise<Quad[]>>(
       n3reasoner(dataStarQuads, queryQuads),
@@ -298,7 +307,7 @@ export function universalTests() {
         opts.print('this is not valid N3 {{{');
         return {
           FS: { writeFile: () => {} },
-          prolog: { query: () => ({ once: () => {} }) },
+          prolog: { call: () => ({ done: true }) },
         };
       }) as any;
 

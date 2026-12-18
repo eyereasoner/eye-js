@@ -7,7 +7,7 @@ import strToBuffer from 'swipl-wasm/dist/strToBuffer';
 import { write } from './n3Writer.temp';
 import EYE_PVM from './eye';
 import SEE_PVM from './lingua';
-import { qaQuery, queryOnce } from './query';
+import { qaQuery, queryOnce, type Spawn } from './query';
 
 export type ICoreQueryOptions = {
   output?: 'derivations' | 'deductive_closure' | 'deductive_closure_plus_rules' | 'grounded_deductive_closure_plus_rules' | 'none';
@@ -63,14 +63,14 @@ export function runQuery(
   Module: SWIPLModule,
   data: string[],
   queryString?: string,
-  options?: Options, // eslint-disable-line default-param-last
+  options?: Options & { spawn?: Spawn }, // eslint-disable-line default-param-last
   noOptions?: boolean,
 ): SWIPLModule | Promise<SWIPLModule>
 export function runQuery(
   Module: SWIPLModule,
   data: string[],
   queryString?: string,
-  { output, cb }: Options = {}, // eslint-disable-line default-param-last
+  { output, cb, spawn }: Options & { spawn?: Spawn } = {}, // eslint-disable-line default-param-last
   noOptions?: boolean,
 ): SWIPLModule | Promise<SWIPLModule> {
   const args = noOptions ? [] : ['--nope', '--quiet'];
@@ -108,8 +108,11 @@ export function runQuery(
     }
   }
 
-  if (cb) {
-    return qaQuery(Module, 'main', args, cb).then(() => Module);
+  if (cb || spawn) {
+    const answer = cb ?? (async (question: string) => {
+      throw new Error(`No callback to answer the question: ${question}`);
+    });
+    return qaQuery(Module, 'main', args, answer, spawn).then(() => Module);
   }
   queryOnce(Module, 'main', args);
 
@@ -168,7 +171,8 @@ export async function executeBasicEyeQuery(swipl: typeof SWIPL, data: InputData,
 
   let res = '';
   const err: string[] = [];
-  const Module = await (options?.imageLoader ?? loadEyeImage)(swipl)({
+  const spawn = (options?.imageLoader ?? loadEyeImage)(swipl);
+  const Module = await spawn({
     print: (str: string) => { res += `${str}\n`; },
     printErr: (str: string) => { err.push(str); },
   });
@@ -176,7 +180,7 @@ export async function executeBasicEyeQuery(swipl: typeof SWIPL, data: InputData,
     Module,
     inputDataToStrings(data),
     query && (typeof query === 'string' ? query : write(query)),
-    options,
+    { ...options, spawn },
     !!options?.imageLoader,
   );
 
