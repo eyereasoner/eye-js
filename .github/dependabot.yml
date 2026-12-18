@@ -1,16 +1,17 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://help.github.com/github/administering-a-repository/configuration-options-for-dependency-updates
-
+# One pull request a month for each ecosystem.
 version: 2
 updates:
-  - package-ecosystem: "npm" # See documentation for possible values
-    directory: "/" # Location of package manifests
+  - package-ecosystem: "npm"
+    directory: "/"
     schedule:
-      interval: "daily"
+      interval: "monthly"
     labels:
       - "dependencies"
+    ignore:
+      # eslint-config-airbnb-base, which the lint rules come from, supports
+      # ESLint 7 and 8 only.
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
     groups:
       minor:
         update-types:
@@ -19,8 +20,12 @@ updates:
         exclude-patterns:
         - "swipl-wasm"
   - package-ecosystem: "github-actions"
-    directory: "/" # Location of package manifests
+    directory: "/"
     schedule:
-      interval: "daily"
+      interval: "monthly"
     labels:
       - "dependencies"
+    groups:
+      actions:
+        patterns:
+        - "*"

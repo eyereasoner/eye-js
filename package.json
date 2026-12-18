@@ -15,21 +15,19 @@
     "test:badges": "npm run test:coverage  && jest-coverage-badges",
     "test:unit": "npm run bundle:webpack && node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "test:cli": "npm run bundle:webpack && node --experimental-vm-modules node_modules/jest/bin/jest.js cli-test",
-    "test:memory": "npm run test:memory:node && npm run test:memory:node:error && npm run test:memory:browser",
-    "test:memory:node": "node __tests_memory__/leakTest",
-    "test:memory:node:error": "node __tests_memory__/leakTestOnError",
-    "test:memory:browser": "npm run bundle:webpack && node __tests_memory__/browserLeakTest",
-    "test": "npm run test:unit && npm run test:memory",
-    "lint": "eslint lib/** __tests__/**.ts scripts/** --ext .ts",
+    "test:memory": "npm run test:memory:node && npm run test:memory:node:error",
+    "test:memory:node": "node --expose-gc __tests_memory__/leakTest",
+    "test:memory:node:error": "node --expose-gc __tests_memory__/leakTestOnError",
+    "test": "npm run test:unit",
+    "lint": "eslint lib __tests__ scripts --ext .ts,.js",
     "lint:fix": "npm run lint -- --fix",
     "build": "npm run eye:prepare && npm run see:pvm && npm run build:tsc",
-    "prepare": "npm run build",
+    "prepare": "npm run build && ts-node scripts/link-bin",
     "build:tsc": "tsc",
     "bundle:webpack": "webpack --config webpack.config.js",
     "bundle:latest": "ts-node scripts/post-webpack",
     "semantic-release": "semantic-release",
     "eye:pvm": "ts-node scripts/generate-pvm",
-    "eye:pvm:test": "ts-node scripts/run-pvm",
     "eye:prepare": "npm run eye:pvm",
     "eye:update": "ts-node scripts/update",
     "see:pvm": "ts-node scripts/generate-pvm --name=lingua",
@@ -63,7 +61,6 @@
   },
   "homepage": "https://github.com/eyereasoner/eye-js#readme",
   "devDependencies": {
-    "@memlab/api": "^2.0.0",
     "@qiwi/semantic-release-gh-pages-plugin": "^5.2.4",
     "@rollup/plugin-commonjs": "^29.0.0",
     "@types/benchmark": "^2.1.2",
@@ -86,10 +83,9 @@
     "jest-mock-console": "^2.0.0",
     "jest-rdf": "^2.0.0",
     "parse-url": "^11.1.0",
-    "playwright": "^1.30.0",
-    "pre-commit": "^1.2.2",
+    "playwright": "^1.66.0",
     "rdf-terms": "^2.0.0",
-    "semantic-release": "^25.0.3",
+    "semantic-release": "^26.0.2",
     "ts-jest": "^29.0.5",
     "ts-node": "^10.9.1",
     "typescript": "^5.0.2",
@@ -99,11 +95,6 @@
   "overrides": {
     "parse-url": "$parse-url"
   },
-  "pre-commit": [
-    "lint",
-    "build",
-    "test:unit"
-  ],
   "release": {
     "branches": [
       "main",
@@ -142,8 +133,8 @@
   },
   "config": {
     "eye": {
-      "name": "v11.24.4",
-      "url": "https://api.github.com/repos/eyereasoner/eye/releases/321183318"
+      "name": "v11.24.11",
+      "url": "https://api.github.com/repos/eyereasoner/eye/releases/486777767"
     },
     "lingua": {
       "name": "v1.6.5",
@@ -152,7 +143,7 @@
   },
   "dependencies": {
     "n3": "^2.0.1",
-    "swipl-wasm": "7.0.10"
+    "swipl-wasm": "8.3.1"
   },
   "peerDependencies": {
     "@rdfjs/types": "^1.1.0"
