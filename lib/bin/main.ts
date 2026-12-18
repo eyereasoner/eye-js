@@ -57,7 +57,7 @@ export async function mainFunc(proc: NodeJS.Process) {
 
   let failed = false;
   try {
-    const res = await qaQuery(Module, 'main', posixArgv, (q) => rl.question(`${q}\n|: `));
+    const res = await qaQuery(Module, 'main', posixArgv, (q) => rl.question(`${q}\n|: `), SwiplEye);
     failed = res.error === true;
   } catch (e) {
     // eslint-disable-next-line no-console
