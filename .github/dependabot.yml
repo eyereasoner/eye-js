@@ -12,6 +12,9 @@ updates:
       # ESLint 7 and 8 only.
       - dependency-name: "eslint"
         update-types: ["version-update:semver-major"]
+      # typescript-eslint and ts-jest do not support TypeScript 7 yet.
+      - dependency-name: "typescript"
+        versions: [">=7"]
     groups:
       minor:
         update-types:
